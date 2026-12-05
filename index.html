@@ -1,8 +1,14 @@
-<!-- ... existing code ... -->
-  <!-- Google Fonts: Cormorant Garamond & Playfair Display (Luxury Editorial Serif) + Plus Jakarta Sans -->
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAKAFI — Official Personal Hub & Free Projects by TAKAAA</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,16 +19,16 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0B0B0E',
-            surface: '#131318',
-            surfaceElevated: '#181820',
-            champagne: '#D8B863',
-            champagneLight: '#EDD282',
-            pearl: '#F5F2EB',
-            silver: '#A3A098',
+            obsidian: '#0A0B0E',
+            surface: '#12141A',
+            surfaceElevated: '#171A22',
+            champagne: '#D4AF37',
+            champagneLight: '#E8C766',
+            pearl: '#F4F4F6',
+            silver: '#9CA3AF',
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         },
@@ -30,16 +36,15 @@
     };
   </script>
 
-  <!-- Custom Luxury Styles, Ambient Lighting, Staggered Reveals & Tactile Motion -->
+  <!-- Custom Luxury Styles -->
   <style>
     :root {
-      --bg-obsidian: #0B0B0E;
-      --bg-surface: #131318;
-      --gold-primary: #D8B863;
-      --gold-light: #EDD282;
-      --text-pearl: #F5F2EB;
-      --text-silver: #A3A098;
-      --luxury-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --bg-obsidian: #0A0B0E;
+      --bg-surface: #12141A;
+      --gold-primary: #D4AF37;
+      --gold-light: #E8C766;
+      --text-pearl: #F4F4F6;
+      --text-silver: #9CA3AF;
     }
 
     * {
@@ -57,78 +62,45 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Top Champagne Scroll Progress Indicator */
-    #scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: linear-gradient(90deg, #B5923E 0%, #D8B863 50%, #F7E3A3 100%);
-      box-shadow: 0 0 12px rgba(216, 184, 99, 0.75);
-      z-index: 60;
-      pointer-events: none;
-      transition: width 0.08s linear;
-    }
-
-    /* Ambient Radial Glow Background (Prevents flat black look) */
+    /* Ambient Radial Glow Background */
     .ambient-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 16% 10%, rgba(216, 184, 99, 0.12) 0%, rgba(11, 11, 14, 0) 45%),
-        radial-gradient(circle at 86% 24%, rgba(237, 210, 130, 0.08) 0%, rgba(11, 11, 14, 0) 44%),
-        radial-gradient(circle at 50% 62%, rgba(216, 184, 99, 0.05) 0%, rgba(11, 11, 14, 0) 52%),
-        radial-gradient(circle at 22% 90%, rgba(216, 184, 99, 0.09) 0%, rgba(11, 11, 14, 0) 48%);
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.11) 0%, rgba(10, 11, 14, 0) 44%),
+        radial-gradient(circle at 84% 28%, rgba(232, 199, 102, 0.07) 0%, rgba(10, 11, 14, 0) 42%),
+        radial-gradient(circle at 50% 88%, rgba(212, 175, 55, 0.08) 0%, rgba(10, 11, 14, 0) 50%);
     }
 
     /* Subtle Architectural Grid Overlay */
     .luxury-grid-pattern {
       background-image:
-        linear-gradient(to right, rgba(245, 242, 235, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 242, 235, 0.025) 1px, transparent 1px);
-      background-size: 52px 52px;
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
     /* Gold Shimmer Text Gradient */
     .gold-gradient-text {
-      background: linear-gradient(135deg, #F9E8B2 0%, #D8B863 45%, #EDD282 78%, #B4903A 100%);
+      background: linear-gradient(135deg, #F5E3A1 0%, #D4AF37 45%, #E8C766 75%, #B89024 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    /* Silky Masked Text & Element Reveal Animations */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(26px);
-      filter: blur(4px);
-      transition:
-        opacity 0.95s var(--luxury-ease),
-        transform 0.95s var(--luxury-ease),
-        filter 0.95s var(--luxury-ease);
-      will-change: opacity, transform, filter;
-    }
-
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-
-    /* Luxury Glass Card with Cursor-Tracking Spotlight */
+    /* Luxury Glass Card with Mouse Spotlight Support */
     .luxury-card {
       position: relative;
-      background: linear-gradient(165deg, rgba(24, 24, 32, 0.88) 0%, rgba(19, 19, 24, 0.94) 100%);
-      border: 1px solid rgba(245, 242, 235, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(160deg, rgba(23, 26, 34, 0.85) 0%, rgba(18, 20, 26, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       transition:
-        transform 0.55s var(--luxury-ease),
-        border-color 0.55s var(--luxury-ease),
-        box-shadow 0.55s var(--luxury-ease);
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
 
@@ -139,8 +111,8 @@
       border-radius: inherit;
       padding: 1px;
       background: radial-gradient(
-        440px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(237, 210, 130, 0.5),
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(232, 199, 102, 0.45),
         transparent 65%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -148,7 +120,7 @@
       mask-composite: exclude;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
     }
 
     .luxury-card::after {
@@ -156,19 +128,19 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(216, 184, 99, 0.08),
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(212, 175, 55, 0.07),
         transparent 65%
       );
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
     }
 
     .luxury-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(216, 184, 99, 0.38);
-      box-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.8), 0 0 36px -12px rgba(216, 184, 99, 0.2);
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.75), 0 0 32px -12px rgba(212, 175, 55, 0.18);
     }
 
     .luxury-card:hover::before,
@@ -176,112 +148,69 @@
       opacity: 1;
     }
 
-    .luxury-card:active {
-      transform: translateY(-2px) scale(0.99);
-    }
-
-    /* Slot Preview Frame Inside Project Card */
-    .slot-preview-frame {
+    /* Project Visual Preview Frame */
+    .project-preview-frame {
       background:
-        radial-gradient(circle at 50% 50%, rgba(216, 184, 99, 0.09) 0%, transparent 72%),
-        linear-gradient(135deg, rgba(11, 11, 14, 0.92) 0%, rgba(22, 22, 30, 0.92) 100%);
-      border: 1px dashed rgba(216, 184, 99, 0.3);
-      transition: border-color 0.45s var(--luxury-ease), background 0.45s var(--luxury-ease);
+        radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.12) 0%, transparent 72%),
+        linear-gradient(135deg, rgba(10, 11, 14, 0.95) 0%, rgba(22, 25, 34, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: border-color 0.4s ease, transform 0.4s ease;
     }
 
-    .luxury-card:hover .slot-preview-frame {
-      border-color: rgba(237, 210, 130, 0.62);
-    }
-
-    /* Tactile Luxury Buttons with Light-Sweep Shimmer */
-    .btn-luxury-sweep {
-      position: relative;
-      overflow: hidden;
-      transition:
-        transform 0.4s var(--luxury-ease),
-        box-shadow 0.4s var(--luxury-ease),
-        border-color 0.4s var(--luxury-ease),
-        background 0.4s var(--luxury-ease),
-        filter 0.4s var(--luxury-ease);
-      will-change: transform;
-    }
-
-    .btn-luxury-sweep::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(
-        110deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.38) 50%,
-        transparent 100%
-      );
-      transform: skewX(-22deg);
-      transition: left 0.75s var(--luxury-ease);
-      pointer-events: none;
-    }
-
-    .btn-luxury-sweep:hover::after {
-      left: 160%;
-    }
-
-    .btn-luxury-sweep:active {
-      transform: scale(0.965) !important;
-      transition-duration: 0.12s;
+    .luxury-card:hover .project-preview-frame {
+      border-color: rgba(232, 199, 102, 0.55);
     }
 
     /* Primary Champagne Button */
     .btn-champagne {
-      background: linear-gradient(135deg, #EDD282 0%, #D8B863 55%, #B8933B 100%);
-      color: #0B0B0E;
+      background: linear-gradient(135deg, #E8C766 0%, #D4AF37 55%, #B99226 100%);
+      color: #0A0B0E;
       font-weight: 600;
-      box-shadow: 0 12px 30px -8px rgba(216, 184, 99, 0.48);
+      box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.45);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-champagne:hover {
-      transform: translateY(-2.5px);
-      box-shadow: 0 18px 38px -8px rgba(237, 210, 130, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(232, 199, 102, 0.6);
       filter: brightness(1.05);
+    }
+
+    .btn-champagne:active {
+      transform: translateY(0);
     }
 
     /* Secondary Glass Button */
     .btn-glass {
-      background: rgba(245, 242, 235, 0.03);
-      border: 1px solid rgba(245, 242, 235, 0.15);
-      color: #F5F2EB;
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F4F4F6;
+      backdrop-filter: blur(10px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-glass:hover {
-      background: rgba(216, 184, 99, 0.09);
-      border-color: rgba(216, 184, 99, 0.5);
-      color: #EDD282;
-      transform: translateY(-2.5px);
-      box-shadow: 0 14px 30px -10px rgba(216, 184, 99, 0.22);
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #E8C766;
+      transform: translateY(-2px);
     }
 
-    /* Subtle Floating Animation for Center Emblem */
+    /* Floating Animation */
     @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-5px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
     .animate-float {
-      animation: gentleFloat 4.8s ease-in-out infinite;
+      animation: gentleFloat 4.5s ease-in-out infinite;
     }
 
     /* Toast Notification Transition */
     #luxury-toast {
-      transform: translateY(130%);
+      transform: translateY(120%);
       opacity: 0;
-      transition: transform 0.5s var(--luxury-ease), opacity 0.4s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
     #luxury-toast.show {
@@ -289,61 +218,41 @@
       opacity: 1;
     }
 
-    /* QRIS Lightbox Modal Transition */
-    #qris-modal {
+    /* Project Workspace Overlay Animation */
+    #project-workspace {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s var(--luxury-ease);
+      transform: scale(0.985);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #qris-modal.open {
+    #project-workspace.active {
       opacity: 1;
       pointer-events: auto;
-    }
-
-    #qris-modal .modal-panel {
-      transform: scale(0.94) translateY(14px);
-      transition: transform 0.45s var(--luxury-ease);
-    }
-
-    #qris-modal.open .modal-panel {
-      transform: scale(1) translateY(0);
+      transform: scale(1);
     }
   </style>
 </head>
-<body id="top" class="relative min-h-screen selection:bg-champagne selection:text-obsidian">
-
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body class="relative min-h-screen selection:bg-champagne selection:text-obsidian">
 
   <!-- Ambient Lighting Layer -->
   <div class="ambient-canvas" aria-hidden="true"></div>
   <div class="fixed inset-0 luxury-grid-pattern pointer-events-none opacity-60 z-0" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. MINIMALIST LUXURY NAVIGATION BAR (WITH logo.png + FALLBACK)        -->
+  <!-- 1. MINIMALIST LUXURY NAVIGATION BAR                                   -->
   <!-- ===================================================================== -->
-  <header id="main-header" class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/80 backdrop-blur-xl transition-all duration-300">
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/80 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Identity with logo.png -->
-      <a href="#top" data-scroll-target="#top" class="smooth-scroll-trigger flex items-center gap-3.5 group focus:outline-none">
-        <!-- Logo Container: Automatically loads logo.png from GitHub root, falls back cleanly to Z monogram if missing -->
-        <div class="relative w-11 h-11 rounded-full bg-gradient-to-br from-champagne/25 to-champagne/5 border border-champagne/45 flex items-center justify-center shadow-lg overflow-hidden transition-transform duration-500 group-hover:scale-105">
-          <img
-            src="logo.png"
-            alt="ZAKAFI Logo"
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div style="display: none;" class="w-full h-full items-center justify-center bg-surfaceElevated">
-            <span class="font-serif font-bold text-xl gold-gradient-text tracking-wider">Z</span>
-          </div>
+      <!-- Brand Identity -->
+      <a href="#tentang" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne/20 to-champagne/5 border border-champagne/40 flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:scale-105">
+          <span class="font-serif font-bold text-lg gold-gradient-text tracking-wider">Z</span>
         </div>
-
         <div class="flex flex-col">
           <div class="flex items-center gap-2">
-            <span class="font-serif font-bold text-2xl tracking-[0.14em] text-pearl">ZAKAFI</span>
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-champagne/10 text-champagneLight border border-champagne/25">
+            <span class="font-serif font-bold text-xl tracking-[0.14em] text-pearl">ZAKAFI</span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full bg-champagne/10 text-champagneLight border border-champagne/25">
               by TAKAAA
             </span>
           </div>
@@ -351,19 +260,16 @@
         </div>
       </a>
 
-      <!-- Smooth-Scroll Navigation Links -->
-      <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 sm:gap-5">
-        <a href="#projects" data-scroll-target="#projects" class="smooth-scroll-trigger px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-silver hover:text-pearl transition-colors">
-          Project
+      <!-- Navigation Links -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-2 sm:gap-7">
+        <a href="#tentang" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-silver hover:text-pearl transition-colors">
+          Tentang
         </a>
-        <a href="#qris" data-scroll-target="#qris" class="smooth-scroll-trigger px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-silver hover:text-pearl transition-colors">
-          QRIS
+        <a href="#projects" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-silver hover:text-pearl transition-colors">
+          Project Gratis
         </a>
-        <a href="#socials" data-scroll-target="#socials" class="smooth-scroll-trigger px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-silver hover:text-pearl transition-colors hidden sm:inline-block">
+        <a href="#sosial-media" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-champagneLight bg-champagne/10 border border-champagne/30 hover:bg-champagne/20 transition-all">
           Sosial Media
-        </a>
-        <a href="#socials" data-scroll-target="#socials" class="smooth-scroll-trigger btn-luxury-sweep px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-champagneLight bg-champagne/10 border border-champagne/35 hover:bg-champagne/20">
-          Hubungi
         </a>
       </nav>
     </div>
@@ -375,55 +281,52 @@
   <main class="relative z-10">
 
     <!-- =================================================================== -->
-    <!-- 2. HERO SECTION (STAGGERED TEXT REVEAL & TACTILE BUTTONS)           -->
+    <!-- 2. HERO SECTION                                                     -->
     <!-- =================================================================== -->
     <section id="tentang" class="pt-16 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8">
       <div class="max-w-4xl mx-auto text-center">
         <!-- Subtle Gold Pill Badge -->
-        <div class="reveal-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surfaceElevated/90 border border-champagne/30 mb-8 shadow-lg" style="transition-delay: 60ms;">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surfaceElevated/90 border border-champagne/30 mb-8 shadow-lg">
           <span class="w-1.5 h-1.5 rounded-full bg-champagneLight animate-pulse"></span>
           <span class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-champagneLight">
-            PROJECT GRATIS BUATAN SENDIRI &bull; TAKAAA
+            Official Personal Hub &bull; Free Projects
           </span>
         </div>
 
         <!-- Editorial Headline -->
-        <h1 class="reveal-item font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-[0.1em] text-pearl mb-4 leading-none" style="transition-delay: 160ms;">
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-bold tracking-[0.08em] text-pearl mb-4 leading-none">
           ZAKAFI
         </h1>
 
         <!-- Subtitle -->
-        <p class="reveal-item font-serif italic text-2xl sm:text-3xl md:text-4xl gold-gradient-text font-semibold mb-7" style="transition-delay: 260ms;">
-          Karya Digital Gratis &amp; Eksklusif oleh TAKAAA.
+        <p class="font-serif italic text-xl sm:text-2xl md:text-3xl gold-gradient-text font-medium mb-7">
+          Koleksi Project Gratis Buatan Sendiri oleh TAKAAA.
         </p>
 
         <!-- Refined Descriptive Paragraph -->
-        <p class="reveal-item max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-silver leading-relaxed font-normal mb-11" style="transition-delay: 360ms;">
-          Selamat datang di <strong class="text-pearl font-medium">ZAKAFI</strong> — ruang personal resmi tempat <strong class="text-champagneLight font-medium">TAKAAA</strong> membagikan berbagai project gratis buatan sendiri yang dirancang rapi, ringan, dan bebas digunakan oleh siapa saja.
+        <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-silver leading-relaxed font-normal mb-10">
+          Selamat datang di <strong class="text-pearl font-medium">ZAKAFI</strong> — ruang kreatif independen yang dibangun langsung oleh <strong class="text-champagneLight font-medium">TAKAAA</strong> untuk membagikan berbagai karya digital, tools, dan project gratis yang dirancang dengan detail, kualitas tinggi, serta bebas digunakan oleh siapa saja.
         </p>
 
-        <!-- Smooth-Scrolling Tactile Action Buttons -->
-        <div class="reveal-item flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 460ms;">
-          <a href="#projects" data-scroll-target="#projects" class="smooth-scroll-trigger btn-luxury-sweep btn-champagne w-full sm:w-auto px-8 py-3.5 rounded-full text-sm tracking-wide inline-flex items-center justify-center gap-2.5">
-            <span>Lihat Project</span>
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#projects" class="btn-champagne w-full sm:w-auto px-8 py-3.5 rounded-full text-sm tracking-wide inline-flex items-center justify-center gap-2.5">
+            <span>Jelajahi Project Gratis</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 5v14M19 12l-7 7-7-7" />
             </svg>
           </a>
 
-          <a href="#qris" data-scroll-target="#qris" class="smooth-scroll-trigger btn-luxury-sweep btn-glass w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-medium tracking-wide inline-flex items-center justify-center gap-2.5">
+          <a href="#sosial-media" class="btn-glass w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-medium tracking-wide inline-flex items-center justify-center gap-2.5">
+            <span>Terhubung dengan TAKAAA</span>
             <svg class="w-4 h-4 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+              <path d="M7 17L17 7M7 7h10v10" />
             </svg>
-            <span>Dukung QRIS</span>
           </a>
         </div>
 
         <!-- Subtle Decorative Divider -->
-        <div class="reveal-item mt-20 flex items-center justify-center gap-4 opacity-60" style="transition-delay: 560ms;">
+        <div class="mt-20 flex items-center justify-center gap-4 opacity-60">
           <div class="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-champagne/50"></div>
           <div class="w-2 h-2 rotate-45 border border-champagne"></div>
           <div class="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-champagne/50"></div>
@@ -432,299 +335,223 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. PROJECT SHOWCASE SECTION (2 LUXURY EMPTY SLOTS FOR TAKAAA)       -->
+    <!-- 3. PROJECT SHOWCASE SECTION (2 INTEGRATED LIVE PROJECTS)            -->
     <!-- =================================================================== -->
     <section id="projects" class="py-16 sm:py-24 px-5 sm:px-8">
       <div class="max-w-6xl mx-auto">
         <!-- Section Header -->
-        <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4">
           <div>
             <span class="block text-xs font-semibold tracking-[0.25em] uppercase text-champagneLight mb-2.5">
-              KOLEKSI KARYA &bull; TAKAAA
+              KARYA PILIHAN &bull; TAKAAA
             </span>
             <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-pearl tracking-tight">
-              Project Gratis
+              Free Project Showcase
             </h2>
           </div>
           <p class="text-sm text-silver max-w-md leading-relaxed">
-            Dua ruang kurasi khusus yang disiapkan untuk menampilkan project gratis buatan <span class="text-pearl font-medium">TAKAAA</span>.
+            Pilih project di bawah untuk menjalankannya langsung di dalam <span class="text-pearl font-medium">ZAKAFI</span>. Kamu bisa kembali kapan saja lewat tombol navigasi di atas.
           </p>
         </div>
 
-        <!-- 2-Column Responsive Grid for the 2 Empty Aesthetic Project Slots -->
+        <!-- 2-Column Responsive Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
 
           <!-- ============================================================= -->
-          <!-- SLOT 01: GANTI JUDUL, DESKRIPSI, DAN href="#" DI SINI NANTI   -->
+          <!-- PROJECT 01: REGENERATE GMAIL V2                               -->
           <!-- ============================================================= -->
-          <article class="reveal-item luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between spotlight-target" style="transition-delay: 100ms;">
+          <article class="luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between spotlight-target">
             <div>
               <!-- Top Meta Row -->
               <div class="flex items-center justify-between gap-3 mb-6">
-                <span class="font-serif text-3xl sm:text-4xl font-bold gold-gradient-text">01</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase bg-champagne/10 text-champagneLight border border-champagne/25">
-                  <span class="w-1.5 h-1.5 rounded-full bg-champagneLight"></span>
-                  SLOT 01 &bull; SIAP DIISI
+                <span class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">01</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  FREE TOOL &bull; AKTIF
                 </span>
               </div>
 
-              <!-- Empty Aesthetic Visual Preview Frame -->
-              <div class="slot-preview-frame rounded-2xl h-56 sm:h-64 mb-7 relative flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                <!-- Corner Luxury Accents -->
-                <span class="absolute top-3.5 left-3.5 w-3.5 h-3.5 border-t border-l border-champagne/60 rounded-tl-sm"></span>
-                <span class="absolute top-3.5 right-3.5 w-3.5 h-3.5 border-t border-r border-champagne/60 rounded-tr-sm"></span>
-                <span class="absolute bottom-3.5 left-3.5 w-3.5 h-3.5 border-b border-l border-champagne/60 rounded-bl-sm"></span>
-                <span class="absolute bottom-3.5 right-3.5 w-3.5 h-3.5 border-b border-r border-champagne/60 rounded-br-sm"></span>
-
-                <!-- Floating Gold Emblem -->
-                <div class="animate-float w-14 h-14 rounded-2xl bg-gradient-to-br from-champagne/20 via-champagne/10 to-transparent border border-champagne/40 flex items-center justify-center mb-3.5 shadow-lg">
-                  <svg class="w-6 h-6 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </div>
-
-                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-champagneLight mb-1">
-                  Ruang Project 01 Kosong
-                </p>
-                <p class="text-xs text-silver/80 max-w-xs">
-                  Tempat menaruh karya gratis pertama buatan TAKAAA
-                </p>
-              </div>
-
-              <!-- Project Title & Placeholder Description -->
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-pearl mb-3">
-                Slot Project 01
-              </h3>
-              <p class="text-sm text-silver leading-relaxed mb-8">
-                Kolom estetik yang siap diisi dengan judul project, deskripsi singkat, serta tautan akses gratis karya pertama buatan <span class="text-pearl">TAKAAA</span>.
-              </p>
-            </div>
-
-            <!-- Action Button (Ganti href="#" dengan link project Anda nanti) -->
-            <div class="pt-5 border-t border-white/[0.07] flex items-center justify-between gap-4">
-              <span class="text-xs text-silver/75 font-medium tracking-wider uppercase">
-                Gratis &bull; ZAKAFI
-              </span>
-              <a
-                href="#"
-                data-placeholder-link="Slot Project 01"
-                class="placeholder-trigger btn-luxury-sweep inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide bg-white/[0.04] text-champagneLight border border-champagne/30 hover:bg-champagne/15 hover:border-champagne/60"
-              >
-                <span>Buka Project</span>
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- ============================================================= -->
-          <!-- SLOT 02: GANTI JUDUL, DESKRIPSI, DAN href="#" DI SINI NANTI   -->
-          <!-- ============================================================= -->
-          <article class="reveal-item luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between spotlight-target" style="transition-delay: 220ms;">
-            <div>
-              <!-- Top Meta Row -->
-              <div class="flex items-center justify-between gap-3 mb-6">
-                <span class="font-serif text-3xl sm:text-4xl font-bold gold-gradient-text">02</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase bg-champagne/10 text-champagneLight border border-champagne/25">
-                  <span class="w-1.5 h-1.5 rounded-full bg-champagneLight"></span>
-                  SLOT 02 &bull; SIAP DIISI
-                </span>
-              </div>
-
-              <!-- Empty Aesthetic Visual Preview Frame -->
-              <div class="slot-preview-frame rounded-2xl h-56 sm:h-64 mb-7 relative flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                <!-- Corner Luxury Accents -->
-                <span class="absolute top-3.5 left-3.5 w-3.5 h-3.5 border-t border-l border-champagne/60 rounded-tl-sm"></span>
-                <span class="absolute top-3.5 right-3.5 w-3.5 h-3.5 border-t border-r border-champagne/60 rounded-tr-sm"></span>
-                <span class="absolute bottom-3.5 left-3.5 w-3.5 h-3.5 border-b border-l border-champagne/60 rounded-bl-sm"></span>
-                <span class="absolute bottom-3.5 right-3.5 w-3.5 h-3.5 border-b border-r border-champagne/60 rounded-br-sm"></span>
-
-                <!-- Floating Gold Sparkle Emblem -->
-                <div class="animate-float w-14 h-14 rounded-2xl bg-gradient-to-br from-champagne/20 via-champagne/10 to-transparent border border-champagne/40 flex items-center justify-center mb-3.5 shadow-lg" style="animation-delay: 1.2s;">
-                  <svg class="w-6 h-6 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3l1.9 5.8L20 10.7l-5.2 3.8L16.7 21 12 17.3 7.3 21l1.9-6.5L4 10.7l6.1-1.9L12 3z" />
-                  </svg>
-                </div>
-
-                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-champagneLight mb-1">
-                  Ruang Project 02 Kosong
-                </p>
-                <p class="text-xs text-silver/80 max-w-xs">
-                  Tempat menaruh karya gratis kedua buatan TAKAAA
-                </p>
-              </div>
-
-              <!-- Project Title & Placeholder Description -->
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-pearl mb-3">
-                Slot Project 02
-              </h3>
-              <p class="text-sm text-silver leading-relaxed mb-8">
-                Kolom estetik yang siap diisi dengan judul project, deskripsi singkat, serta tautan akses gratis karya kedua buatan <span class="text-pearl">TAKAAA</span>.
-              </p>
-            </div>
-
-            <!-- Action Button (Ganti href="#" dengan link project Anda nanti) -->
-            <div class="pt-5 border-t border-white/[0.07] flex items-center justify-between gap-4">
-              <span class="text-xs text-silver/75 font-medium tracking-wider uppercase">
-                Gratis &bull; ZAKAFI
-              </span>
-              <a
-                href="#"
-                data-placeholder-link="Slot Project 02"
-                class="placeholder-trigger btn-luxury-sweep inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide bg-white/[0.04] text-champagneLight border border-champagne/30 hover:bg-champagne/15 hover:border-champagne/60"
-              >
-                <span>Buka Project</span>
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. QRIS SHOWCASE & SUPPORT SECTION (qris.png WITH FALLBACK & MODAL) -->
-    <!-- =================================================================== -->
-    <section id="qris" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-white/[0.06]">
-      <div class="max-w-4xl mx-auto">
-        <!-- Section Header -->
-        <div class="reveal-item text-center max-w-xl mx-auto mb-12">
-          <span class="block text-xs font-semibold tracking-[0.25em] uppercase text-champagneLight mb-2.5">
-            DUKUNG KARYA GRATIS
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-pearl mb-4">
-            QRIS Resmi ZAKAFI
-          </h2>
-          <p class="text-sm sm:text-base text-silver leading-relaxed">
-            Seluruh project di <span class="text-pearl font-medium">ZAKAFI</span> dibagikan secara gratis. Jika karya <span class="text-champagneLight font-medium">TAKAAA</span> bermanfaat bagi Anda, dukungan sukarela dapat disalurkan melalui QRIS di bawah ini.
-          </p>
-        </div>
-
-        <!-- Centered Luxury QRIS Card -->
-        <div class="reveal-item max-w-md mx-auto luxury-card rounded-3xl p-6 sm:p-8 text-center spotlight-target" style="transition-delay: 140ms;">
-          <!-- Top Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne/10 border border-champagne/30 text-[11px] font-semibold tracking-[0.18em] uppercase text-champagneLight mb-6">
-            <span>ALL E-WALLET &amp; MOBILE BANKING</span>
-          </div>
-
-          <!-- QRIS Image Frame with Precision Corner Ornaments & Graceful Fallback -->
-          <div class="relative mx-auto w-full max-w-[280px] aspect-square rounded-2xl p-3 bg-gradient-to-br from-champagne/25 via-white/5 to-champagne/20 border border-champagne/40 shadow-2xl mb-6">
-            <!-- Corner Brackets -->
-            <span class="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-champagneLight rounded-tl-md pointer-events-none"></span>
-            <span class="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-champagneLight rounded-tr-md pointer-events-none"></span>
-            <span class="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-champagneLight rounded-bl-md pointer-events-none"></span>
-            <span class="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-champagneLight rounded-br-md pointer-events-none"></span>
-
-            <!-- Actual qris.png from GitHub Repo Root -->
-            <div class="w-full h-full rounded-xl bg-pearl overflow-hidden flex items-center justify-center relative">
-              <img
-                id="qris-main-img"
-                src="qris.png"
-                alt="QRIS ZAKAFI - TAKAAA"
-                class="w-full h-full object-contain p-2 transition-transform duration-500 hover:scale-[1.03]"
-                onerror="this.style.display='none'; document.getElementById('qris-fallback-box').style.display='flex';"
-              />
-
-              <!-- Elegant Fallback Until qris.png is Uploaded to GitHub -->
+              <!-- Visual Preview Frame -->
               <div
-                id="qris-fallback-box"
-                style="display: none;"
-                class="w-full h-full bg-surfaceElevated flex flex-col items-center justify-center p-5 text-center border border-dashed border-champagne/35 rounded-xl"
+                onclick="openProject('regenerate-gmail')"
+                role="button"
+                tabindex="0"
+                aria-label="Buka Regenerate Gmail V2"
+                class="project-preview-frame cursor-pointer rounded-2xl h-56 sm:h-64 mb-7 relative flex flex-col items-center justify-center p-6 text-center overflow-hidden group/preview"
               >
-                <div class="w-12 h-12 rounded-xl bg-champagne/15 border border-champagne/35 flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="7" rx="1" />
-                    <rect x="14" y="3" width="7" height="7" rx="1" />
-                    <rect x="3" y="14" width="7" height="7" rx="1" />
-                    <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+                <!-- Corner Luxury Accents -->
+                <span class="absolute top-3.5 left-3.5 w-3 h-3 border-t border-l border-champagne/60 rounded-tl-sm"></span>
+                <span class="absolute top-3.5 right-3.5 w-3 h-3 border-t border-r border-champagne/60 rounded-tr-sm"></span>
+                <span class="absolute bottom-3.5 left-3.5 w-3 h-3 border-b border-l border-champagne/60 rounded-bl-sm"></span>
+                <span class="absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-champagne/60 rounded-br-sm"></span>
+
+                <!-- Floating Mail Generator Emblem -->
+                <div class="animate-float w-16 h-16 rounded-2xl bg-gradient-to-br from-champagne/25 via-champagne/10 to-transparent border border-champagne/45 flex items-center justify-center mb-4 shadow-lg group-hover/preview:scale-110 transition-transform">
+                  <svg class="w-7 h-7 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                 </div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-champagneLight mb-1">
-                  qris.png
+
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-champagneLight mb-1.5">
+                  GMAIL VARIATION GENERATOR
                 </p>
-                <p class="text-xs text-silver leading-relaxed">
-                  Siap Ditampilkan &mdash; Unggah file <span class="text-pearl font-medium">qris.png</span> ke repositori GitHub Anda.
+                <p class="text-xs text-silver/85 max-w-xs">
+                  Klik untuk membuka aplikasi langsung di workspace ZAKAFI
                 </p>
               </div>
+
+              <!-- Project Title & Description -->
+              <h3 class="font-serif text-2xl font-semibold text-pearl mb-3">
+                Regenerate Gmail V2
+              </h3>
+              <p class="text-sm text-silver leading-relaxed mb-8">
+                Generator variasi alamat Gmail secara otomatis dan instan. Praktis untuk kebutuhan manajemen akun, pengujian sistem, maupun produktivitas harian tanpa batas.
+              </p>
             </div>
-          </div>
 
-          <!-- Merchant / Creator Label -->
-          <h3 class="font-serif text-2xl font-bold text-pearl tracking-wide mb-1">
-            ZAKAFI &bull; TAKAAA
-          </h3>
-          <p class="text-xs text-silver mb-7">
-            Scan langsung atau perbesar kode QR untuk kemudahan transaksi
-          </p>
+            <!-- Action Buttons -->
+            <div class="pt-5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <a
+                href="https://takayoskazuuu.github.io/regenerate-gmail-V2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-silver hover:text-champagneLight font-medium inline-flex items-center gap-1.5 transition-colors"
+                title="Buka di tab browser baru"
+              >
+                <span>Tab Baru</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
 
-          <!-- QRIS Interactive Buttons: Zoom Modal & Download -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              id="open-qris-modal"
-              class="btn-luxury-sweep btn-champagne w-full sm:w-auto px-6 py-3 rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                <line x1="11" y1="8" x2="11" y2="14" />
-                <line x1="8" y1="11" x2="14" y2="11" />
-              </svg>
-              <span>Perbesar QRIS</span>
-            </button>
+              <button
+                type="button"
+                onclick="openProject('regenerate-gmail')"
+                class="btn-champagne inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs tracking-wide cursor-pointer"
+              >
+                <span>Buka Project</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
 
-            <a
-              href="qris.png"
-              download="qris.png"
-              id="download-qris-btn"
-              class="btn-luxury-sweep btn-glass w-full sm:w-auto px-6 py-3 rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Unduh QRIS</span>
-            </a>
-          </div>
+          <!-- ============================================================= -->
+          <!-- PROJECT 02: TIKTOK DOWNLOADER                                 -->
+          <!-- ============================================================= -->
+          <article class="luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between spotlight-target">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <span class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">02</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  FREE TOOL &bull; AKTIF
+                </span>
+              </div>
+
+              <!-- Visual Preview Frame -->
+              <div
+                onclick="openProject('tiktok-downloader')"
+                role="button"
+                tabindex="0"
+                aria-label="Buka TikTok Downloader"
+                class="project-preview-frame cursor-pointer rounded-2xl h-56 sm:h-64 mb-7 relative flex flex-col items-center justify-center p-6 text-center overflow-hidden group/preview"
+              >
+                <!-- Corner Luxury Accents -->
+                <span class="absolute top-3.5 left-3.5 w-3 h-3 border-t border-l border-champagne/60 rounded-tl-sm"></span>
+                <span class="absolute top-3.5 right-3.5 w-3 h-3 border-t border-r border-champagne/60 rounded-tr-sm"></span>
+                <span class="absolute bottom-3.5 left-3.5 w-3 h-3 border-b border-l border-champagne/60 rounded-bl-sm"></span>
+                <span class="absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-champagne/60 rounded-br-sm"></span>
+
+                <!-- Floating Video Download Emblem -->
+                <div class="animate-float w-16 h-16 rounded-2xl bg-gradient-to-br from-champagne/25 via-champagne/10 to-transparent border border-champagne/45 flex items-center justify-center mb-4 shadow-lg group-hover/preview:scale-110 transition-transform" style="animation-delay: 1.2s;">
+                  <svg class="w-7 h-7 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </div>
+
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-champagneLight mb-1.5">
+                  NO WATERMARK VIDEO SAVER
+                </p>
+                <p class="text-xs text-silver/85 max-w-xs">
+                  Klik untuk membuka aplikasi langsung di workspace ZAKAFI
+                </p>
+              </div>
+
+              <!-- Project Title & Description -->
+              <h3 class="font-serif text-2xl font-semibold text-pearl mb-3">
+                TikTok Downloader
+              </h3>
+              <p class="text-sm text-silver leading-relaxed mb-8">
+                Unduh video TikTok favorit dengan cepat, ringan, dan bebas watermark. Cukup salin tautan video TikTok lalu tempel untuk langsung menyimpannya secara gratis.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <a
+                href="https://takayoskazuuu.github.io/tiktok-downloader/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-silver hover:text-champagneLight font-medium inline-flex items-center gap-1.5 transition-colors"
+                title="Buka di tab browser baru"
+              >
+                <span>Tab Baru</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onclick="openProject('tiktok-downloader')"
+                class="btn-champagne inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs tracking-wide cursor-pointer"
+              >
+                <span>Buka Project</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 5. SOCIAL MEDIA & COMMUNITY SECTION                                 -->
+    <!-- 4. SOCIAL MEDIA & COMMUNITY SECTION                                 -->
     <!-- =================================================================== -->
-    <section id="socials" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-white/[0.06]">
+    <section id="sosial-media" class="py-16 sm:py-24 px-5 sm:px-8 border-t border-white/[0.06]">
       <div class="max-w-6xl mx-auto">
         <!-- Section Header -->
-        <div class="reveal-item text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span class="block text-xs font-semibold tracking-[0.25em] uppercase text-champagneLight mb-2.5">
             OFFICIAL CHANNELS
           </span>
           <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-pearl mb-4">
-            Terhubung dengan TAKAAA
+            Terhubung &amp; Ikuti Update
           </h2>
           <p class="text-sm sm:text-base text-silver leading-relaxed">
-            Ikuti kanal resmi <span class="text-champagneLight font-medium">ZAKAFI</span> untuk pembaruan rilis project gratis berikutnya.
+            Dapatkan informasi rilis project gratis terbaru dari <span class="text-pearl font-medium">TAKAAA</span> melalui kanal resmi <span class="text-champagneLight font-medium">ZAKAFI</span> di bawah ini.
           </p>
         </div>
 
         <!-- 4 Social Media Cards Grid -->
-        <!-- PETUNJUK GITHUB: Ganti href="#" di bawah ini dengan link akun asli Anda -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
 
-          <!-- 1. TIKTOK (Ganti href="#" dengan link TikTok Anda) -->
+          <!-- 1. TIKTOK -->
           <a
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             data-placeholder-link="TIKTOK"
-            class="reveal-item luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
-            style="transition-delay: 80ms;"
+            class="luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
           >
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-champagne/40 group-hover:bg-champagne/10 flex items-center justify-center transition-colors">
@@ -741,18 +568,17 @@
                 TIKTOK
               </span>
               <h3 class="text-base font-semibold text-pearl mb-1">@takaaa</h3>
-              <p class="text-xs text-silver/80">Tautan siap diisi</p>
+              <p class="text-xs text-silver/80">Link siap diisi</p>
             </div>
           </a>
 
-          <!-- 2. INSTAGRAM (Ganti href="#" dengan link Instagram Anda) -->
+          <!-- 2. INSTAGRAM -->
           <a
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             data-placeholder-link="INSTAGRAM"
-            class="reveal-item luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
-            style="transition-delay: 160ms;"
+            class="luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
           >
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-champagne/40 group-hover:bg-champagne/10 flex items-center justify-center transition-colors">
@@ -771,18 +597,17 @@
                 INSTAGRAM
               </span>
               <h3 class="text-base font-semibold text-pearl mb-1">@takaaa</h3>
-              <p class="text-xs text-silver/80">Tautan siap diisi</p>
+              <p class="text-xs text-silver/80">Link siap diisi</p>
             </div>
           </a>
 
-          <!-- 3. TELEGRAM (Ganti href="#" dengan link Telegram Anda) -->
+          <!-- 3. TELEGRAM -->
           <a
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             data-placeholder-link="TELEGRAM"
-            class="reveal-item luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
-            style="transition-delay: 240ms;"
+            class="luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
           >
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-champagne/40 group-hover:bg-champagne/10 flex items-center justify-center transition-colors">
@@ -799,18 +624,17 @@
                 TELEGRAM
               </span>
               <h3 class="text-base font-semibold text-pearl mb-1">t.me/takaaa</h3>
-              <p class="text-xs text-silver/80">Tautan siap diisi</p>
+              <p class="text-xs text-silver/80">Link siap diisi</p>
             </div>
           </a>
 
-          <!-- 4. SALURAN WA (Ganti href="#" dengan link Saluran WA Anda) -->
+          <!-- 4. SALURAN WA -->
           <a
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             data-placeholder-link="SALURAN WA"
-            class="reveal-item luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
-            style="transition-delay: 320ms;"
+            class="luxury-card placeholder-trigger spotlight-target rounded-2xl p-6 flex flex-col justify-between group focus:outline-none"
           >
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-champagne/40 group-hover:bg-champagne/10 flex items-center justify-center transition-colors">
@@ -827,7 +651,7 @@
                 SALURAN WA
               </span>
               <h3 class="text-base font-semibold text-pearl mb-1">Saluran WhatsApp TAKAAA</h3>
-              <p class="text-xs text-silver/80">Tautan siap diisi</p>
+              <p class="text-xs text-silver/80">Link siap diisi</p>
             </div>
           </a>
 
@@ -838,93 +662,103 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 6. MINIMALIST LUXURY FOOTER (WITH logo.png & SMOOTH BACK-TO-TOP)       -->
+  <!-- 5. MINIMALIST LUXURY FOOTER                                           -->
   <!-- ===================================================================== -->
   <footer class="relative z-10 border-t border-white/[0.07] bg-obsidian/90 py-10 px-5 sm:px-8">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-champagne/15 border border-champagne/40 flex items-center justify-center overflow-hidden">
-          <img
-            src="logo.png"
-            alt="ZAKAFI Logo"
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <span style="display: none;" class="w-full h-full items-center justify-center font-serif font-bold text-sm gold-gradient-text">Z</span>
-        </div>
-        <span class="font-serif font-bold text-lg tracking-[0.14em] text-pearl">ZAKAFI</span>
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif font-bold text-base tracking-[0.16em] text-pearl">ZAKAFI</span>
         <span class="text-xs text-champagneLight">&bull;</span>
-        <span class="text-xs text-silver">Karya Gratis oleh <strong class="text-pearl font-medium">TAKAAA</strong></span>
+        <span class="text-xs text-silver">by TAKAAA</span>
       </div>
-
-      <button
-        type="button"
-        data-scroll-target="#top"
-        class="smooth-scroll-trigger btn-luxury-sweep btn-glass px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-2"
-      >
-        <span>Kembali ke Atas</span>
-        <svg class="w-3.5 h-3.5 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 19V5M5 12l7-7 7 7" />
-        </svg>
-      </button>
+      <p class="text-xs sm:text-sm text-silver">
+        &copy; 2026 ZAKAFI &mdash; Crafted with passion by <span class="text-pearl font-medium">TAKAAA</span>. All Free Projects.
+      </p>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- QRIS ZOOM LIGHTBOX MODAL                                              -->
+  <!-- 6. EMBEDDED PROJECT WORKSPACE (WITH "KEMBALI KE ZAKAFI" HEADER BAR)   -->
   <!-- ===================================================================== -->
   <div
-    id="qris-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="qris-modal-title"
-    class="fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-xl flex items-center justify-center p-5"
+    id="project-workspace"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 flex flex-col bg-obsidian"
   >
-    <div class="modal-panel relative w-full max-w-sm rounded-3xl bg-surfaceElevated border border-champagne/40 p-6 text-center shadow-2xl">
+    <!-- Top Control Bar -->
+    <div class="h-16 px-4 sm:px-6 border-b border-champagne/25 bg-obsidian/95 backdrop-blur-xl flex items-center justify-between gap-3 shrink-0 shadow-xl">
+      <!-- Left: Prominent Back to ZAKAFI Button -->
       <button
         type="button"
-        id="close-qris-modal"
-        aria-label="Tutup pratinjau QRIS"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/[0.06] border border-white/15 text-pearl hover:border-champagne/50 hover:text-champagneLight flex items-center justify-center transition-colors"
+        onclick="closeProject()"
+        class="btn-champagne inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm tracking-wide cursor-pointer shrink-0"
       >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
+        <span>Kembali ke ZAKAFI</span>
       </button>
 
-      <span class="inline-block text-[10px] font-semibold tracking-[0.22em] uppercase text-champagneLight mb-1">
-        PRATINJAU PENUH
-      </span>
-      <h3 id="qris-modal-title" class="font-serif text-2xl font-bold text-pearl mb-4">
-        QRIS ZAKAFI &bull; TAKAAA
-      </h3>
-
-      <div class="mx-auto w-full aspect-square rounded-2xl bg-pearl p-3 border border-champagne/50 mb-5 flex items-center justify-center overflow-hidden">
-        <img
-          src="qris.png"
-          alt="QRIS ZAKAFI Zoom"
-          class="w-full h-full object-contain"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        />
-        <div style="display: none;" class="w-full h-full bg-surfaceElevated rounded-xl flex flex-col items-center justify-center p-4 text-center">
-          <p class="text-xs font-semibold uppercase tracking-widest text-champagneLight mb-1">qris.png</p>
-          <p class="text-xs text-silver">File qris.png akan tampil otomatis setelah diunggah ke GitHub.</p>
-        </div>
+      <!-- Center: Active Project Breadcrumb -->
+      <div class="hidden md:flex items-center gap-2.5 text-sm truncate">
+        <span class="font-serif font-bold tracking-[0.14em] gold-gradient-text">ZAKAFI</span>
+        <span class="text-silver/50">/</span>
+        <span id="workspace-project-title" class="text-pearl font-medium truncate">
+          Project Viewer
+        </span>
       </div>
 
-      <a
-        href="qris.png"
-        download="qris.png"
-        class="btn-luxury-sweep btn-champagne w-full py-3 rounded-full text-xs font-semibold tracking-wide inline-flex items-center justify-center gap-2"
+      <!-- Right: Reload & External Tab Fallback -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="reloadProject()"
+          title="Muat Ulang Project"
+          class="btn-glass p-2 sm:px-3.5 sm:py-2 rounded-full text-xs inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="hidden sm:inline">Muat Ulang</span>
+        </button>
+
+        <a
+          id="workspace-external-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Buka Full di Tab Baru"
+          class="btn-glass p-2 sm:px-3.5 sm:py-2 rounded-full text-xs inline-flex items-center gap-1.5"
+        >
+          <span class="hidden sm:inline">Tab Baru</span>
+          <svg class="w-3.5 h-3.5 text-champagneLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Iframe Viewport Container -->
+    <div class="relative flex-1 w-full bg-obsidian overflow-hidden">
+      <!-- Luxury Loading Overlay -->
+      <div
+        id="workspace-loader"
+        class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-obsidian transition-opacity duration-300"
       >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        <span>Simpan Gambar QRIS</span>
-      </a>
+        <div class="w-12 h-12 rounded-2xl border-2 border-champagne/25 border-t-champagneLight animate-spin mb-4"></div>
+        <p class="font-serif text-lg gold-gradient-text tracking-wider">Memuat Project...</p>
+        <p id="workspace-loader-sub" class="text-xs text-silver mt-1">Menghubungkan ke server TAKAAA</p>
+      </div>
+
+      <!-- Embedded Project Frame -->
+      <iframe
+        id="project-iframe"
+        src="about:blank"
+        title="ZAKAFI Project Viewer"
+        allow="clipboard-read; clipboard-write; downloads"
+        class="w-full h-full border-0 bg-obsidian"
+      ></iframe>
     </div>
   </div>
 
@@ -949,199 +783,173 @@
         Info Tautan
       </p>
       <p id="toast-message" class="text-xs sm:text-sm text-pearl/90 mt-0.5">
-        Tautan belum diisi &mdash; siap ditambahkan setelah diunggah ke GitHub.
+        Tautan sosial media belum diisi.
       </p>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SILKY SMOOTH SCROLL, STAGGERED TEXT REVEAL & INTERACTION SCRIPT       -->
+  <!-- INTERACTIVE & WORKSPACE NAVIGATION SCRIPT                             -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      try {
-        // 1. Custom Quintic Ease-Out Smooth Scroll Engine (950ms silky glide)
-        function smoothScrollTo(targetSelector, duration) {
-          var scrollDuration = duration || 950;
-          var targetEl = targetSelector === '#top'
-            ? document.body
-            : document.querySelector(targetSelector);
-
-          if (!targetEl) return;
-
-          var header = document.getElementById('main-header');
-          var headerOffset = header ? header.offsetHeight + 12 : 84;
-          var startY = window.pageYOffset || document.documentElement.scrollTop;
-          var targetY = targetSelector === '#top'
-            ? 0
-            : Math.max(0, targetEl.getBoundingClientRect().top + startY - headerOffset);
-
-          var distance = targetY - startY;
-          if (Math.abs(distance) < 2) return;
-
-          var startTime = null;
-
-          // Quintic ease-out curve for ultra-luxurious deceleration
-          function easeOutQuint(t) {
-            return 1 - Math.pow(1 - t, 5);
-          }
-
-          function step(currentTime) {
-            if (!startTime) startTime = currentTime;
-            var elapsed = currentTime - startTime;
-            var progress = Math.min(elapsed / scrollDuration, 1);
-            var eased = easeOutQuint(progress);
-
-            window.scrollTo(0, startY + distance * eased);
-
-            if (progress < 1) {
-              window.requestAnimationFrame(step);
-            }
-          }
-
-          window.requestAnimationFrame(step);
+      // Daftar Project Resmi TAKAAA
+      const PROJECTS = {
+        'regenerate-gmail': {
+          title: 'Regenerate Gmail V2',
+          url: 'https://takayoskazuuu.github.io/regenerate-gmail-V2/'
+        },
+        'tiktok-downloader': {
+          title: 'TikTok Downloader',
+          url: 'https://takayoskazuuu.github.io/tiktok-downloader/'
         }
+      };
 
-        // Attach silky smooth scroll to all navigation and CTA buttons
-        var scrollTriggers = document.querySelectorAll('.smooth-scroll-trigger');
-        scrollTriggers.forEach(function (trigger) {
-          trigger.addEventListener('click', function (e) {
-            var target = trigger.getAttribute('data-scroll-target') || trigger.getAttribute('href');
-            if (target && target.startsWith('#')) {
-              e.preventDefault();
-              smoothScrollTo(target, 950);
-            }
-          });
-        });
+      const workspace = document.getElementById('project-workspace');
+      const iframe = document.getElementById('project-iframe');
+      const loader = document.getElementById('workspace-loader');
+      const loaderSub = document.getElementById('workspace-loader-sub');
+      const titleEl = document.getElementById('workspace-project-title');
+      const externalLinkEl = document.getElementById('workspace-external-link');
+      let currentProjectKey = null;
 
-        // 2. Top Champagne Scroll Progress Bar
-        var progressBar = document.getElementById('scroll-progress');
-        function updateScrollProgress() {
-          if (!progressBar) return;
-          var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-          var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-          progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-        }
-        window.addEventListener('scroll', updateScrollProgress, { passive: true });
-        updateScrollProgress();
-
-        // 3. Staggered Text & Card Reveal via IntersectionObserver (+ Failsafe)
-        var revealItems = document.querySelectorAll('.reveal-item');
-        function revealAllFallback() {
-          revealItems.forEach(function (el) {
-            el.classList.add('is-visible');
-          });
-        }
-
-        if ('IntersectionObserver' in window) {
-          var observer = new IntersectionObserver(
-            function (entries, obs) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  obs.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-          );
-
-          revealItems.forEach(function (el) {
-            observer.observe(el);
-          });
-
-          // Guaranteed failsafe: ensure all elements become visible within 1.6s
-          setTimeout(revealAllFallback, 1600);
-        } else {
-          revealAllFallback();
-        }
-
-        // 4. Cursor-Tracking Radial Spotlight Effect on Luxury Cards
-        var cards = document.querySelectorAll('.spotlight-target');
-        cards.forEach(function (card) {
-          card.addEventListener('mousemove', function (e) {
-            var rect = card.getBoundingClientRect();
-            var x = e.clientX - rect.left;
-            var y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', x + 'px');
-            card.style.setProperty('--mouse-y', y + 'px');
-          });
-        });
-
-        // 5. QRIS Zoom Lightbox Modal Controls
-        var qrisModal = document.getElementById('qris-modal');
-        var openModalBtn = document.getElementById('open-qris-modal');
-        var closeModalBtn = document.getElementById('close-qris-modal');
-
-        function openQrisModal() {
-          if (!qrisModal) return;
-          qrisModal.classList.add('open');
-        }
-
-        function closeQrisModal() {
-          if (!qrisModal) return;
-          qrisModal.classList.remove('open');
-        }
-
-        if (openModalBtn) {
-          openModalBtn.addEventListener('click', openQrisModal);
-        }
-        if (closeModalBtn) {
-          closeModalBtn.addEventListener('click', closeQrisModal);
-        }
-        if (qrisModal) {
-          qrisModal.addEventListener('click', function (e) {
-            if (e.target === qrisModal) {
-              closeQrisModal();
-            }
-          });
-        }
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            closeQrisModal();
+      // Sembunyikan loader setelah iframe selesai dimuat
+      if (iframe) {
+        iframe.addEventListener('load', function () {
+          if (iframe.getAttribute('src') !== 'about:blank' && loader) {
+            loader.style.opacity = '0';
+            setTimeout(function () {
+              loader.style.display = 'none';
+            }, 300);
           }
         });
-
-        // 6. Smart Toast Notification for Unfilled Placeholder Links (href="#")
-        var toast = document.getElementById('luxury-toast');
-        var toastTitle = document.getElementById('toast-title');
-        var toastMessage = document.getElementById('toast-message');
-        var toastTimer = null;
-
-        function showLuxuryToast(label) {
-          if (!toast || !toastTitle || !toastMessage) return;
-
-          toastTitle.textContent = label || 'ZAKAFI • Info';
-          toastMessage.textContent = 'Tautan belum diisi — siap ditambahkan setelah diunggah ke GitHub.';
-
-          toast.classList.add('show');
-
-          if (toastTimer) {
-            clearTimeout(toastTimer);
-          }
-
-          toastTimer = setTimeout(function () {
-            toast.classList.remove('show');
-          }, 3800);
-        }
-
-        var placeholderLinks = document.querySelectorAll('.placeholder-trigger');
-        placeholderLinks.forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            var currentHref = link.getAttribute('href');
-            if (!currentHref || currentHref.trim() === '#') {
-              e.preventDefault();
-              var labelName = link.getAttribute('data-placeholder-link') || 'ZAKAFI';
-              showLuxuryToast(labelName);
-            }
-          });
-        });
-      } catch (err) {
-        console.warn('ZAKAFI interactive enhancement notice:', err);
       }
+
+      // Buka Project di dalam ZAKAFI
+      window.openProject = function (projectKey) {
+        const project = PROJECTS[projectKey];
+        if (!project || !workspace || !iframe) return;
+
+        currentProjectKey = projectKey;
+
+        if (titleEl) titleEl.textContent = project.title;
+        if (loaderSub) loaderSub.textContent = 'Membuka ' + project.title + '...';
+        if (externalLinkEl) externalLinkEl.href = project.url;
+
+        if (loader) {
+          loader.style.display = 'flex';
+          loader.style.opacity = '1';
+        }
+
+        iframe.src = project.url;
+        workspace.classList.add('active');
+        workspace.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Tambahkan state ke browser history agar tombol Back HP/Browser kembali ke ZAKAFI
+        try {
+          if (!history.state || history.state.zakafiProject !== projectKey) {
+            history.pushState({ zakafiProject: projectKey }, project.title, '#' + projectKey);
+          }
+        } catch (e) {}
+      };
+
+      // Tutup Project & Kembali ke ZAKAFI
+      window.closeProject = function (fromPopState) {
+        if (!workspace || !iframe) return;
+
+        workspace.classList.remove('active');
+        workspace.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        currentProjectKey = null;
+
+        setTimeout(function () {
+          iframe.src = 'about:blank';
+        }, 300);
+
+        // Bersihkan hash URL jika ditutup lewat tombol UI
+        if (!fromPopState) {
+          try {
+            if (history.state && history.state.zakafiProject) {
+              history.back();
+            } else if (window.location.hash) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          } catch (e) {}
+        }
+      };
+
+      // Muat ulang project aktif
+      window.reloadProject = function () {
+        if (!currentProjectKey || !PROJECTS[currentProjectKey] || !iframe) return;
+        if (loader) {
+          loader.style.display = 'flex';
+          loader.style.opacity = '1';
+        }
+        iframe.src = PROJECTS[currentProjectKey].url;
+      };
+
+      // Tangani tombol Back pada browser / HP
+      window.addEventListener('popstate', function (event) {
+        if (event.state && event.state.zakafiProject) {
+          window.openProject(event.state.zakafiProject);
+        } else if (workspace && workspace.classList.contains('active')) {
+          window.closeProject(true);
+        }
+      });
+
+      // Tangani tombol Escape di keyboard
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && workspace && workspace.classList.contains('active')) {
+          window.closeProject();
+        }
+      });
+
+      // Buka otomatis jika URL diakses langsung dengan #regenerate-gmail atau #tiktok-downloader
+      const initialHash = window.location.hash.replace('#', '');
+      if (PROJECTS[initialHash]) {
+        window.openProject(initialHash);
+      }
+
+      // Efek Cursor Spotlight pada Kartu
+      const cards = document.querySelectorAll('.spotlight-target');
+      cards.forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Notifikasi Toast untuk Link Sosial Media yang masih "#"
+      const toast = document.getElementById('luxury-toast');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showLuxuryToast(label) {
+        if (!toast || !toastTitle || !toastMessage) return;
+        toastTitle.textContent = label || 'ZAKAFI • Info';
+        toastMessage.textContent = 'Tautan belum diisi — ganti href="#" dengan link akunmu.';
+        toast.classList.add('show');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 3800);
+      }
+
+      document.querySelectorAll('.placeholder-trigger').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const currentHref = link.getAttribute('href');
+          if (!currentHref || currentHref.trim() === '#') {
+            e.preventDefault();
+            showLuxuryToast(link.getAttribute('data-placeholder-link') || 'ZAKAFI');
+          }
+        });
+      });
     })();
   </script>
 </body>
